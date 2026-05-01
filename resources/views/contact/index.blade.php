@@ -10,8 +10,10 @@
                     <div class="mt-2 text-lg bg-gray-400 p-3 rounded-lg w-fit">
                         Name: {{ $contact->name }}<br>
                         Contact: {{ $contact->contact }}
-                    </div>
                     <div class="flex gap-2">
+                        <button class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 mt-2">
+                            <a href="{{ route('contacts.show', $contact->id) }}">Details</a>
+                        </button>
                         <button class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 mt-2">
                             <a href="{{ route('contacts.edit', $contact->id) }}">Edit</a>
                         </button>
@@ -20,6 +22,7 @@
                             @method('DELETE')
                             <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 mt-2">Delete</button>
                         </form>
+                    </div>
                     </div>
                 </div>
             @endforeach
