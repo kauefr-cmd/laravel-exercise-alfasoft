@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +14,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [ContactController::class, 'index']);
+Route::get('/contact/create', [ContactController::class, 'create']);
+Route::get('/contact/{contact}', [ContactController::class, 'show']);
+Route::post('/contact/{contact}', [ContactController::class, 'store']);
+Route::delete('/contact/{contact}', [ContactController::class, 'destroy']);
+Route::put('/contact/{contact}', [ContactController::class, 'update']);
+
+
