@@ -41,7 +41,7 @@
                     </div>
                 </div>
             </form>
-            <form id="delete-form" action="{{ route('contacts.destroy', $contact->id) }}" method="POST" onsubmit="return confirm('Are you sure?');" class="mt-2 flex justify-end">
+            <form id="delete-form" action="{{ route('contacts.destroy', $contact->id) }}" method="POST">
                 @csrf
                 @method('DELETE')
             </form>

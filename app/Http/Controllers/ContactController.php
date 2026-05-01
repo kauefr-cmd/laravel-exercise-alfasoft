@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('auth')->except('index');
+    }
+
+
     public function index()
     {
         $contacts = Contact::all();
@@ -55,7 +62,7 @@ class ContactController extends Controller
 
         $contact->update($validated);
 
-        return redirect()->route('contacts.show')->with('success', 'Contact updated successfully.');
+        return redirect()->route('contacts.show', $contact->id)->with('success', 'Contact updated successfully.');
     }
 
     public function destroy(Contact $contact)

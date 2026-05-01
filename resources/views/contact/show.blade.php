@@ -10,7 +10,7 @@
             </div>
 
             <div class="flex justify-between">
-                <form action="{{ route('contacts.destroy', $contact->id) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                <form action="{{ route('contacts.destroy', $contact->id) }}" method="POST">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="rounded-md bg-red-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-400">
