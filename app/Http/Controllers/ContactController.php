@@ -30,7 +30,7 @@ class ContactController extends Controller
 
         Contact::create($validated);
 
-        return redirect()->route('contacts.index')->with('success', 'Contact created successfully.');
+        return redirect('/')->with('success', 'Contact created successfully.');
     }
 
     public function show(Contact $contact)
@@ -55,13 +55,13 @@ class ContactController extends Controller
 
         $contact->update($validated);
 
-        return redirect()->route('contacts.index')->with('success', 'Contact updated successfully.');
+        return redirect()->route('contacts.show')->with('success', 'Contact updated successfully.');
     }
 
     public function destroy(Contact $contact)
     {
         $contact->delete();
 
-        return redirect()->route('contacts.index')->with('success', 'Contact deleted successfully.');
+        return redirect('/')->with('success', 'Contact deleted successfully.');
     }
 }

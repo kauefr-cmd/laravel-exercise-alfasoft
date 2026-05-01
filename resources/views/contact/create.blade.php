@@ -1,21 +1,38 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Document</title>
-</head>
-<body>
-<h1>Create Contact</h1>
-<form action="{{ route('contacts.store') }}" method="POST">
-    @csrf
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" required><br><br>
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" required><br><br>
-    <label for="contact">Contact:</label>
-    <input type="text" id="contact" name="contact" required><br><br>
-    <button type="submit">Create</button>
-</form>
-</body>
-</html>
+<x-layout>
+    <div class="min-h-screen flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg shadow w-96">
+            <h1 class="text-2xl font-bold mb-5">Create Contact</h1>
+
+            <form action="{{ route('contacts.store') }}" method="POST">
+                @csrf
+
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-900">Name</label>
+                    <textarea id="name" name="name" rows="1" class="border rounded w-full p-2"></textarea>
+                    <x-errors name="name" />
+                </div>
+
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-900">Email</label>
+                    <textarea id="email" name="email" rows="1" class="border rounded w-full p-2"></textarea>
+                    <x-errors name="email" />
+                </div>
+
+                <div class="mb-4">
+                    <label for="contact" class="block text-sm font-medium text-gray-900">Contact</label>
+                    <textarea id="contact" name="contact" rows="1" class="border rounded w-full p-2"></textarea>
+                    <x-errors name="contact" />
+                </div>
+
+                <div class="flex gap-2 mt-2">
+                    <a href="/" class="rounded-md bg-gray-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-400">
+                        Return
+                    </a>
+                    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</x-layout>

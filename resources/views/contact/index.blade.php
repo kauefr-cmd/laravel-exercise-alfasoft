@@ -1,26 +1,28 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contacts</title>
-</head>
-<body>
-<h1>Contacts</h1>
+<x-layout>
+    <div class="font-bold mb-5">
+        <a href="{{ route('contacts.create') }}">Create New Contact</a>
+    </div>
 
-<div>
-    <ul>
-        @foreach($contacts as $contact)
-            <li>
-                <a href="{{ route('contacts.show', $contact->id) }}">{{ $contact->name }} <br> {{ $contact->contact }}
-                </a>
-            </li>
-        @endforeach
-    </ul>
-</div>
-
-<div>
-    <a href="{{ route('contacts.create') }}">Create New Contact</a>
-</div>
-</body>
-</html>
+    <div class="mb-5">
+        <div class="flex flex-wrap gap-3">
+            @foreach($contacts as $contact)
+                <div class="rounded-lg p-3">
+                    <div class="mt-2 text-lg bg-gray-400 p-3 rounded-lg w-fit">
+                        Name: {{ $contact->name }}<br>
+                        Contact: {{ $contact->contact }}
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 mt-2">
+                            <a href="{{ route('contacts.edit', $contact->id) }}">Edit</a>
+                        </button>
+                        <form action="{{ route('contacts.destroy', $contact->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this contact?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 mt-2">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</x-layout>

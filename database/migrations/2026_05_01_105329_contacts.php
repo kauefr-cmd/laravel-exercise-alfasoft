@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('contact')->unique();
             $table->string('email')->unique();
+            $table->softDeletes();
             $table->timestamps();
 
         });
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('contacts');
     }
 };
